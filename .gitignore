@@ -1,0 +1,42 @@
+# Local run outputs and smoke artifacts
+.worktrees/
+.afa-runs/
+ScriptedAgent_logs/
+*.nohup.log
+*.pid
+nohup.out
+handoff.md
+
+# Local secret/config files
+/test-config.yaml
+.env
+.env.local
+
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local AI assistant configuration
+.agents/
+.codex/
+.claude/
+.gemini/
+.qoder/
+.kiro/
+.mcp.json
+.opencode.json
+.cursorrules
+.windsurfrules
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/QODER.md
+/.github/code-review-graph.instruction.md
+
+# Code graph cache
+.code-review-graph/
+
+# LaTeX build output
+docs/paper/cscloud2026/build/

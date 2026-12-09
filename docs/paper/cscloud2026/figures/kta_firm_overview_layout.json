@@ -1,0 +1,65 @@
+{
+  "canvas": { "width": 1600, "height": 780 },
+  "grid_size": 10,
+  "margins": { "top": 60, "right": 36, "bottom": 60, "left": 36 },
+  "font_sizes": { "zone_title": 20, "node": 16, "small": 14, "tiny": 12, "edge": 13 },
+  "groups": [
+    { "id": "inputs", "bbox": { "x": 36, "y": 76, "width": 230, "height": 620 } },
+    { "id": "agent_tree", "bbox": { "x": 310, "y": 76, "width": 500, "height": 620 } },
+    { "id": "firmkb", "bbox": { "x": 900, "y": 76, "width": 390, "height": 620 } },
+    { "id": "verification", "bbox": { "x": 1340, "y": 76, "width": 220, "height": 620 } }
+  ],
+  "icons": [
+    { "id": "icon_input_file", "bbox": { "x": 88, "y": 126, "width": 18, "height": 18 }, "container": "inputs", "source_icon": "file" },
+    { "id": "icon_input_gear", "bbox": { "x": 118, "y": 126, "width": 18, "height": 18 }, "container": "inputs", "source_icon": "gear" },
+    { "id": "icon_input_computer", "bbox": { "x": 148, "y": 126, "width": 18, "height": 18 }, "container": "inputs", "source_icon": "computer" },
+    { "id": "icon_tree_robot", "bbox": { "x": 374, "y": 144, "width": 34, "height": 34 }, "container": "agent_tree", "source_icon": "robot" },
+    { "id": "icon_verify_bug", "bbox": { "x": 1439, "y": 130, "width": 22, "height": 22 }, "container": "verification", "source_icon": "bug" }
+  ],
+  "nodes": [
+    { "id": "firmware_image", "bbox": { "x": 62, "y": 154, "width": 178, "height": 62 }, "kind": "input" },
+    { "id": "analysis_goal", "bbox": { "x": 62, "y": 296, "width": 178, "height": 62 }, "kind": "input" },
+    { "id": "tools", "bbox": { "x": 62, "y": 438, "width": 178, "height": 96 }, "kind": "tool" },
+    { "id": "root_agent", "bbox": { "x": 434, "y": 134, "width": 242, "height": 62 }, "kind": "agent_root" },
+    { "id": "executor", "bbox": { "x": 450, "y": 232, "width": 210, "height": 56 }, "kind": "agent" },
+    { "id": "planner", "bbox": { "x": 340, "y": 332, "width": 190, "height": 56 }, "kind": "agent" },
+    { "id": "deep_file", "bbox": { "x": 580, "y": 332, "width": 210, "height": 56 }, "kind": "agent" },
+    { "id": "kb_agent_left", "bbox": { "x": 320, "y": 452, "width": 220, "height": 56 }, "kind": "agent" },
+    { "id": "delegator", "bbox": { "x": 552, "y": 452, "width": 238, "height": 56 }, "kind": "agent" },
+    { "id": "kb_agent_bottom", "bbox": { "x": 578, "y": 566, "width": 220, "height": 56 }, "kind": "agent" },
+    { "id": "inventory_layer", "bbox": { "x": 926, "y": 126, "width": 330, "height": 60 }, "kind": "entry" },
+    { "id": "surface_layer", "bbox": { "x": 926, "y": 192, "width": 330, "height": 60 }, "kind": "boundary" },
+    { "id": "connectivity_layer", "bbox": { "x": 926, "y": 258, "width": 330, "height": 60 }, "kind": "handoff" },
+    { "id": "dataflow_layer", "bbox": { "x": 926, "y": 324, "width": 330, "height": 60 }, "kind": "flow" },
+    { "id": "vulnerability_layer", "bbox": { "x": 926, "y": 390, "width": 330, "height": 60 }, "kind": "effect" },
+    { "id": "memory_layer", "bbox": { "x": 926, "y": 456, "width": 330, "height": 60 }, "kind": "chain_state" },
+    { "id": "context_return", "bbox": { "x": 956, "y": 560, "width": 270, "height": 78 }, "kind": "context" },
+    { "id": "verify_stage", "bbox": { "x": 1368, "y": 160, "width": 164, "height": 70 }, "kind": "verify" },
+    { "id": "verify_decision", "bbox": { "x": 1368, "y": 280, "width": 164, "height": 66 }, "kind": "verify" },
+    { "id": "final_reports", "bbox": { "x": 1368, "y": 532, "width": 164, "height": 70 }, "kind": "report" },
+    { "id": "confirmation_label", "bbox": { "x": 1462, "y": 416, "width": 82, "height": 36 }, "kind": "label" },
+    { "id": "candidate_label", "bbox": { "x": 1280, "y": 282, "width": 70, "height": 36 }, "kind": "label" },
+    { "id": "query_label", "bbox": { "x": 814, "y": 302, "width": 82, "height": 34 }, "kind": "label" }
+  ],
+  "edges": [
+    { "id": "inputs_to_tree", "route": [{ "x": 266, "y": 392 }, { "x": 310, "y": 392 }] },
+    { "id": "tree_delegate_1", "source": "root_agent", "target": "executor", "route": [{ "x": 555, "y": 196 }, { "x": 555, "y": 232 }] },
+    { "id": "tree_delegate_2", "source": "executor", "target": "planner", "route": [{ "x": 555, "y": 288 }, { "x": 435, "y": 332 }] },
+    { "id": "tree_delegate_3", "source": "executor", "target": "deep_file", "route": [{ "x": 555, "y": 288 }, { "x": 685, "y": 332 }] },
+    { "id": "tree_store_local", "source": "planner", "target": "kb_agent_left", "route": [{ "x": 435, "y": 388 }, { "x": 431, "y": 452 }] },
+    { "id": "tree_followup", "source": "planner", "target": "delegator", "route": [{ "x": 435, "y": 388 }, { "x": 675, "y": 452 }] },
+    { "id": "tree_store_deep", "source": "deep_file", "target": "kb_agent_bottom", "route": [{ "x": 685, "y": 388 }, { "x": 806, "y": 388 }, { "x": 806, "y": 594 }, { "x": 798, "y": 594 }] },
+    { "id": "tree_store_kb", "route": [{ "x": 810, "y": 226 }, { "x": 900, "y": 226 }] },
+    { "id": "tree_query_kb", "route": [{ "x": 810, "y": 344 }, { "x": 900, "y": 344 }] },
+    { "id": "chain_progression", "route": [{ "x": 916, "y": 156 }, { "x": 916, "y": 486 }] },
+    { "id": "kb_to_verification", "route": [{ "x": 1290, "y": 325 }, { "x": 1340, "y": 325 }] },
+    { "id": "verification_flow_1", "source": "verify_stage", "target": "verify_decision", "route": [{ "x": 1450, "y": 230 }, { "x": 1450, "y": 280 }] },
+    { "id": "verification_flow_2", "source": "verify_decision", "target": "final_reports", "route": [{ "x": 1450, "y": 346 }, { "x": 1450, "y": 532 }] }
+  ],
+  "layer_order": ["groups", "nodes", "edges", "labels"],
+  "alignment_rules": [
+    { "type": "inputs-to-tree-boundary", "edge": "inputs_to_tree" },
+    { "type": "direct-tree-kb-interaction", "edges": ["tree_store_kb", "tree_query_kb"] },
+    { "type": "no-engineering-labels", "forbidden": ["()", ".jsonl", "API"] }
+  ]
+}

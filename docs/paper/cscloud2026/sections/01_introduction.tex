@@ -1,0 +1,26 @@
+\section{Introduction}
+\label{sec:introduction}
+
+The widespread deployment of Internet of Things (IoT) devices has made firmware security critical to networked systems. Firmware implements management interfaces, web services, and background daemons that expose device functionality. Vulnerabilities in this software can leak sensitive data, permit unauthorized control, or disrupt services. Costin et al.~\cite{costin2014firmware} also found the same weaknesses in firmware used by different products, showing how the problem extends beyond individual devices.
+
+Traditional firmware analyses rely on dynamic execution or static program analysis. Firmadyne~\cite{chen2016firmadyne} supports emulation, FIRM-AFL~\cite{zheng2019firmafl} uses fuzzing, Firmalice~\cite{shoshitaishvili2015firmalice} investigates authentication bypasses, Karonte~\cite{redini2020karonte} models dependencies among binaries, and FirmCross~\cite{liu2026firmcross} tracks tainted data across C--Lua boundaries. Recent agent-based approaches use large language models (LLMs) to coordinate tools and interpret code: FirmAgent~\cite{ji2026firmagent} combines fuzzing-derived input points with agent analysis, while FirmHive~\cite{zhang2025firmhive} distributes analysis through recursive delegation and shares findings in a Persistent Knowledge Hub (PKH).
+
+However, existing multi-agent firmware methods share reports or notes without explicitly preserving the security role and applicability conditions of each observation. A vulnerability can span delegated tasks: evidence about an uploaded image and its later use by an updater may be collected by different agents. FirmHive's~\cite{zhang2025firmhive} PKH, A-MEM's~\cite{xu2025amem} linked notes, and HORMA's~\cite{hsu2026horma} hierarchical memory retrieval expose related records to later agents, but leave each record's role and applicability conditions implicit. A later agent must therefore infer whether the records jointly establish attacker control, necessary checks, transfers, and impact under compatible conditions. We study how to organize and retrieve such evidence into a complete, inspectable chain.
+
+These limitations define two challenges for shared evidence:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{C1: Evidence Roles and Applicability Conditions.} Existing firmware finding and agent-memory schemas~\cite{zhang2025firmhive,xu2025amem,hsu2026horma} leave the security roles and applicability of supporting observations to later interpretation. Shared evidence must retain enough context for another agent to determine what each observation establishes for a candidate chain.
+    \item \textbf{C2: Cross-Agent Evidence Composition.} Finding correlation and memory retrieval~\cite{zhang2025firmhive,xu2025amem,hsu2026horma} help locate related records. Within limited context, agents must select observations that supply missing steps and establish that their transfers and conditions support the same candidate chain.
+\end{itemize}
+
+To address these challenges, we present \systemname{}, a framework for evidence coordination in multi-agent firmware vulnerability discovery. \firmkb{} stores each observation with an explicit evidence role, source location, applicability condition, candidate identifier, and relations to other records. We use six evidence roles: source, guard, handoff, route, sink, and impact. Retrieval matches records through file paths or shared identifiers, applies delegation-aware ranking, and gives each role a separate context allowance. Agents use the returned evidence to fill missing chain steps and submit the assembled chain for verification.
+
+We evaluate \systemname{} on 20 Linux-based firmware images, examining overall discovery and cost, evidence grounding, and the effects of evidence organization and retrieval order. In comparison with FirmHive, \systemname{} produces 53 findings, 51 of which are manually confirmed, and reduces API cost by 32.7\%; nine of the 51 confirmed findings are deduplicated multi-component full-chain vulnerabilities. Evidence-role analysis examines artifact grounding, while ablations compare finding and completed candidate-chain counts across five configurations.
+
+Our contributions are threefold:
+\begin{itemize}[leftmargin=*]
+    \item We define a shared representation of evidence roles, conditions, and relationships for multi-agent firmware analysis.
+    \item We implement \systemname{}, which combines role-labeled storage, path- and identifier-based retrieval, delegation-aware ranking, per-role context allowances, and verification.
+    \item We evaluate overall yield, evidence grounding, and configuration ablations on 20 firmware images.
+\end{itemize}
+%

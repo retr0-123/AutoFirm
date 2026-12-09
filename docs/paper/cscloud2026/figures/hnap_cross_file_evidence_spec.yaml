@@ -1,0 +1,37 @@
+title: "HNAP upload scenario"
+figure_type: "evidence chain"
+canvas_ratio: "wide landscape"
+audience: "CSCloud reviewers examining the motivating hypothesis"
+main_message: "Session-check scope and a shared file path connect local observations into an analysis of whether a remote request can reach a protected upgrade operation."
+groups:
+  - id: "group-bypass-path"
+    label: "HNAP upload scenario"
+nodes:
+  - id: "node-index-path"
+    label: "HNAP1/index.php"
+  - id: "node-session-check"
+    label: "Session check"
+  - id: "node-controller-path"
+    label: "Controller actions"
+  - id: "node-bypass-entry"
+    label: "1. Direct handler\nHNAP1/UploadFirmWare.php\nRoute and security checks"
+  - id: "node-bypass-stage"
+    label: "2. Staged image\n/tmp/upgrade.bin\nFile producer and consumer"
+  - id: "node-bypass-effect"
+    label: "3. Upgrade invocation\nexec(sysupgrade)\nUpdater preconditions"
+  - id: "node-outcome-root"
+    label: "Protected\nupgrade\noperation"
+edges:
+  - {id: "edge-index-session", source: "node-index-path", target: "node-session-check"}
+  - {id: "edge-session-controller", source: "node-session-check", target: "node-controller-path"}
+  - {id: "edge-bypass-entry-stage", source: "node-bypass-entry", target: "node-bypass-stage", label: "upload"}
+  - {id: "edge-bypass-stage-effect", source: "node-bypass-stage", target: "node-bypass-effect", label: "file path"}
+  - {id: "edge-bypass-effect-outcome", source: "node-bypass-effect", target: "node-outcome-root"}
+constraints:
+  - "Preserve the original node identities, horizontal order, and muted colors."
+  - "Keep the controller route separate from the candidate upload route."
+  - "Place edge labels clear of connector strokes."
+visual_priority: "Upload path, security checks, and evidence roles"
+forbidden_elements:
+  - "Claims of unauthenticated access, missing validation, successful installation, or persistent compromise without cited artifacts."
+  - "Rasterized labels or noneditable SVG text."

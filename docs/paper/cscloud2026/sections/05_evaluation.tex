@@ -1,0 +1,129 @@
+\FloatBarrier
+\section{Evaluation}
+\label{sec:evaluation}
+We evaluate \systemname{} on 20 firmware images from six vendors. The experiments answer three questions:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{RQ1---Overall Effect:} How does \systemname{} compare with FirmHive in finding yield and resource use?
+    \item \textbf{RQ2---Evidence Grounding:} How well do stored evidence fragments retain inspectable artifact references?
+    \item \textbf{RQ3---Evidence Organization and Retrieval:} How do the five configurations affect finding volume and completed candidate-chain count?
+\end{itemize}
+
+\subsection{Experimental Setup}
+
+\noindent\textbf{Subjects and Execution.}
+We select 20 firmware images from the FirmCross dataset~\cite{liu2026firmcross}, covering six vendors: D-Link (2), Netgear (3), Ruijie (4), Tenda (4), TP-Link (4), and Xiaomi (3). The study includes five internal \systemname{} configurations---No shared memory, Flat, PKH-schema, Layered, and Full---and the released FirmHive system~\cite{firmhive2026implementation}. Every image-configuration pair uses three runs with seeds 42--44. All runs receive the same firmware tree and request, use \texttt{deepseek-v4-flash} at temperature 0, and have access to file-reading and disassembly/decompilation tools. Each run performs at most 30 iterations.
+
+Each raw system output is normalized as one finding. Finding counts are summed over the three runs; cost and elapsed time are summed per image and averaged over the 20 images. A finding becomes a true positive after manual review. Full-chain vulnerabilities are manually confirmed findings with complete multi-component attack-path evidence and are deduplicated by canonical vulnerability identifier per image.
+
+\begin{table}[!t]
+\centering
+\begin{threeparttable}
+\caption{Overall.}
+\label{tab:rq1-yield-cost}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}lCCCCCC@{}}
+\toprule
+Sys. & Fnds. & TP & Prec. & FCV & Cost/F. (\$) & $T$/F. (h) \\
+\midrule
+\systemname{} & 53 & 51 & 96.2\% & 9 & 0.269 & 0.102 \\
+FirmHive & 14 & 10 & 71.4\% & 1 & 0.400 & 0.175 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \textit{Note.} Sys.: system; Fnds.: normalized vulnerability findings; TP: manually confirmed findings; Prec.: precision (TP/Fnds.); FCV: deduplicated full-chain vulnerabilities; Cost/F.: mean API cost per firmware image; $T$/F.: mean elapsed time per firmware image.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\noindent\textbf{Validation.}
+Both systems use the same normalization and manual-review criteria. FirmHive retains its released orchestration, PKH, and verifier. \systemname{} findings are normalized from its Full pipeline.
+
+\subsection{RQ1: Overall Effect}
+
+Table~\ref{tab:rq1-yield-cost} compares finding yield and resource use. \systemname{} produces 53 findings, 51 manually confirmed findings, and nine full-chain vulnerabilities. FirmHive produces 14 findings, 10 manually confirmed findings, and one full-chain vulnerability. Per-firmware cost and time are \$0.269 and 0.102 hours for \systemname{}, compared with \$0.400 and 0.175 hours for FirmHive.
+
+\noindent\textbf{Analysis.}
+\systemname{} produces 3.8$\times$ as many findings as FirmHive and 5.1$\times$ as many manually confirmed findings, with precision 24.8 percentage points higher. It also identifies nine full-chain vulnerabilities compared with FirmHive's one. Per-firmware cost and elapsed time are lower by 32.7\% and 41.7\%, respectively.
+
+\subsection{RQ2: Evidence Grounding}
+
+We audit fragments under the six roles from Section~\ref{sec:method}. A fragment is one role-labeled unit extracted from a stored record. One record can contribute multiple role fragments, so role rows may overlap and the overall rate is computed over fragments rather than unique records. A fragment is grounded when its artifact path resolves directly in the firmware tree, without fuzzy basename matching, and its quote is retained. We compute each role's rate as grounded fragments divided by total fragments.
+
+Full produces 786 \firmkb{} records: 146 observation records and 640 role-labeled evidence records, yielding 1{,}178 evidence fragments. Table~\ref{tab:rq2-labels} summarizes the resulting grounding rates.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{RQ2 evidence grounding.}
+\label{tab:rq2-labels}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}LCCC@{}}
+\toprule
+Role & Frags. & Grnd. & Rate \\
+\midrule
+Source & 140 & 123 & 87.9\% \\
+Guard & 114 & 99 & 86.8\% \\
+Handoff & 248 & 229 & 92.3\% \\
+Route & 236 & 229 & 97.0\% \\
+Sink & 148 & 127 & 85.8\% \\
+Impact & 292 & 234 & 80.1\% \\
+\midrule
+All roles & 1{,}178 & 1{,}041 & 88.4\% \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \textit{Note.} Frags.: evidence fragments; Grnd.: grounded fragments; Rate: grounding rate (Grnd./Frags.).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Grounding is highest for route fragments at 97.0\%, followed by handoff at 92.3\%; source, guard, and sink reach 87.9\%, 86.8\%, and 85.8\%, respectively. Impact retains 80.1\%, and the overall rate across all roles is 88.4\%.
+
+\noindent\textbf{Analysis.}
+The per-role pattern shows how normalization retains inspectable context. Textual markers identify source and guard observations, path-like identifiers create handoff and route endpoints, and finding descriptions supply impact evidence. Route is strongest at 97.0\%, and handoff reaches 92.3\%, because both inherit concrete artifact endpoints. Overall, 88.4\% of fragments retain a directly resolvable artifact path and quote.
+
+\subsection{RQ3: Evidence Organization and Retrieval}
+
+We compare finding and completed candidate-chain counts under the five configurations listed in the setup and defined here. No shared memory provides no persistent shared storage. Flat adds shared persistence. PKH-schema adds PKH-style finding fields and linking identifiers. Layered adds role-labeled evidence records, evidence relations, and task provenance. Full keeps the storage, matching rules, and context allowances of Layered fixed and adds delegation-aware ranking.
+
+Table~\ref{tab:rq3-ablation} reports counts relative to Full. Parenthesized values show changes from Full and percentages show each configuration's share of Full's count.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{RQ3 evidence organization and retrieval.}
+\label{tab:rq3-ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}Lrrrr@{}}
+\toprule
+\multirow{2}{*}{Cfg.} & \multicolumn{2}{c}{Fnds.} & \multicolumn{2}{c}{Chains} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & $N$ & Ratio & $N$ & Ratio \\
+\midrule
+No shared memory & 17 ($-36$) & 32.1\% & 0 ($-9$) & 0.0\% \\
+Flat & 20 ($-33$) & 37.7\% & 1 ($-8$) & 11.1\% \\
+PKH-schema & 25 ($-28$) & 47.2\% & 1 ($-8$) & 11.1\% \\
+Layered & 33 ($-20$) & 62.3\% & 2 ($-7$) & 22.2\% \\
+\textbf{Full} & \textbf{53} & \textbf{100.0\%} & \textbf{9} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \textit{Note.} Cfg.: configuration; Fnds.: findings; Chains: completed candidate chains; $N$: count. Parentheses show changes from Full; each ratio is the corresponding count divided by Full's count, expressed as a percentage.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\noindent\textbf{Analysis.}
+Full reports the most findings and completed candidate chains in this comparison. Layered retains 62.3\% of Full's findings and 22.2\% of its completed candidate chains, while the no-memory configuration reports no completed candidate chain.
+
+\FloatBarrier
+%

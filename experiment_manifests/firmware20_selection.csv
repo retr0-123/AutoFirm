@@ -1,0 +1,21 @@
+firmware_id,vendor_group,path,files,dirs,selection_note
+1658_2357,dlink_cn_new,../firmware_dataset/dlink_cn_new/1658_2357/squashfs-root,3779,200,large D-Link CN case
+1660_2359,dlink_cn_new,../firmware_dataset/dlink_cn_new/1660_2359/squashfs-root,2150,184,medium D-Link CN case
+126_120,netgear_new,../firmware_dataset/netgear_new/126_120/squashfs-root,6351,641,large Netgear case
+217_204,netgear_new,../firmware_dataset/netgear_new/217_204/squashfs-root,5053,292,medium Netgear case
+293_280,netgear_new,../firmware_dataset/netgear_new/293_280/squashfs-root,3306,242,smaller Netgear case
+3076_3824,ruijie_cn_new,../firmware_dataset/ruijie_cn_new/3076_3824/squashfs-root,4041,436,Ruijie CN medium case
+3080_3829,ruijie_cn_new,../firmware_dataset/ruijie_cn_new/3080_3829/squashfs-root,4317,413,Ruijie CN medium-large case
+1113_1606,ruijie_en_new,../firmware_dataset/ruijie_en_new/1113_1606/squashfs-root,3227,416,Ruijie EN medium case
+1125_1619,ruijie_en_new,../firmware_dataset/ruijie_en_new/1125_1619/squashfs-root,5358,494,Ruijie EN large case
+406_397,tenda_cn_new,../firmware_dataset/tenda_cn_new/406_397/squashfs-root,326,36,small Tenda CN case
+863_1308,tenda_cn_new,../firmware_dataset/tenda_cn_new/863_1308/squashfs-root,5217,399,large Tenda CN case
+313_300,tenda_en_new,../firmware_dataset/tenda_en_new/313_300/squashfs-root,194,8,small Tenda EN case
+948_1406,tenda_en_new,../firmware_dataset/tenda_en_new/948_1406/squashfs-root,5166,393,large Tenda EN case
+2559_3275,tp-link_en,../firmware_dataset/tp-link_en/2559_3275/squashfs-root,5546,533,TP-Link EN medium-large case
+2730_3448,tp-link_en,../firmware_dataset/tp-link_en/2730_3448/squashfs-root,6318,638,TP-Link EN large case
+3462_4196,tp-link_zh-cn,../firmware_dataset/tp-link_zh-cn/3462_4196/squashfs-root,2256,1051,TP-Link ZH many directories case
+3470_4201,tp-link_zh-cn,../firmware_dataset/tp-link_zh-cn/3470_4201/squashfs-root,4055,410,TP-Link ZH medium case
+2026_2728,xiaomi_new,../firmware_dataset/xiaomi_new/2026_2728/squashfs-root,6541,425,Xiaomi large case
+2028_2730,xiaomi_new,../firmware_dataset/xiaomi_new/2028_2730/squashfs-root,7736,477,Xiaomi very large case
+2031_2733,xiaomi_new,../firmware_dataset/xiaomi_new/2031_2733/squashfs-root,6430,406,Xiaomi large case

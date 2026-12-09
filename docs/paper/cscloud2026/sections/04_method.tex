@@ -1,0 +1,128 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+
+\systemname{} adopts the FirmHive~\cite{zhang2025firmhive} Tree-of-Agents workflow and augments it with a shared knowledge base for coordinating firmware evidence. Figure~\ref{fig:overview} summarizes five modules: agent delegation, evidence representation, knowledge-base retrieval, chain assembly, and verification. Delegated agents inspect firmware and contribute observations. Retrieval selects records for a requesting agent, chain assembly connects compatible evidence, and verification assesses the resulting path.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.70\textwidth]{agent_workflow_compact.pdf}
+\caption{Overview of the automated \systemname{} workflow. Update and Query arrows show evidence exchange between the agent tree and the knowledge base. Evidence records are organized by their roles in a candidate chain, and any agent can assemble and submit a chain for verification.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Agent Delegation}
+
+The workflow starts with the three inputs shown in Figure~\ref{fig:overview}: a firmware image, a task setup containing the analysis goal and configuration, and static tools providing inspection support. A root agent receives these inputs and delegates directory-level work. Directory workers dispatch file-level workers and parallel sub-agents for deeper inspection. Each worker keeps its local task context while contributing observations to the shared knowledge base. After a task returns, any agent can update or query the knowledge base through its tools or continue chain assembly.
+
+\subsection{Evidence Representation}
+
+\firmkb{} (the Knowledge base region in Figure~\ref{fig:overview}) stores observation records and role-labeled evidence records. We use six roles: source (attacker-controlled input and its entry point), guard (security check and applicability condition), handoff (transfer between components), route (data-flow step), sink (sensitive operation), and impact (security effect). The overview figure abbreviates source, guard, and route as entry point, checks, and data flow, and groups sink with impact. Inventory and agent memory retain analysis context and decision history in the six storage layers in Table~\ref{tab:layers}; a layer can contain multiple record categories.
+
+\begin{table}[!b]
+\centering
+\begin{threeparttable}
+\caption{\firmkb{} layers.}
+\label{tab:layers}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\columnwidth}{@{}lLL@{}}
+\toprule
+Layer & Repr. recs. & Use \\
+\midrule
+Inventory & Layout, stack, assets & Analysis context \\
+Surface & Routes, endpoints, handlers & Entry and protocol context \\
+Connectivity & Calls, files, configuration & Inter-component transfer \\
+Data flow & Source, intermediate step, sink & Data propagation \\
+Vulnerability & Candidate, impact, finding & Potential security impact \\
+Agent memory & Observation, decision event & Analysis history \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \textit{Note.} Repr. recs.: representative records; Use: chain role.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Each record contains a \texttt{record\_type}, role-specific fields, and metadata. Security checks and authentication boundaries are retained in the cited code and record fields. Metadata includes \texttt{record\_id}, \texttt{candidate\_id}, \texttt{chain\_id}, the \texttt{supports}/\texttt{refutes}/\texttt{supersedes} lists, \texttt{evidence\_status}, and provenance. \texttt{candidate\_id} identifies a candidate vulnerability, while \texttt{chain\_id} identifies the assembled chain. By default, each candidate has one chain; connecting records from different candidates requires a shared identifier or explicit relation. Provenance identifies the run, agent, parent agent, task, stage, and file, making each record inspectable during assembly and verification.
+
+Agents may submit records with explicit evidence roles through the storage interface. These records undergo schema validation and carry the source label \texttt{explicit}. For structured findings without a complete role record, a deterministic normalizer derives handoff, route, and impact records. It stores the derivation rule in \texttt{derivation\_rule} and labels the record's origin as \texttt{heuristic} in \texttt{role\_source}. Observation records and applicable decision events are retained in both cases.
+
+Record relations and status are separate. A record begins as proposed. A decision event records whether evidence supports, refutes, rejects, or supersedes an existing record and may update its status to supported, contradicted, rejected, or superseded. The store preserves earlier events and status changes; agents interpret this history when combining evidence.
+
+\vspace{-0.7em}
+\enlargethispage{2\baselineskip}
+\subsection{Retrieval}
+
+The KB agent in Figure~\ref{fig:overview} handles updates and queries from the agent tree. Given a query, it identifies records whose \texttt{file\_path} or \texttt{semantic\_type} matches exactly, whose \texttt{link\_identifiers} contain a requested identifier, or whose \texttt{notes} contain a substring. A path query supplies the path directly; other queries obtain paths from matching records. The KB agent then expands each matched path across the surface, connectivity, data-flow, and agent-memory categories. Unless the query supplies a \texttt{candidate\_id} or \texttt{chain\_id}, all vulnerability records remain eligible. Inventory is returned separately.
+
+Delegation-aware ranking orders the matching records before the KB agent returns them. The priority depends on the relationship between querying agent $a$ and the agent that created record $r$:
+\begin{equation}
+\rho(r,a)=
+\begin{cases}
+0 & \text{recording agent is }a\text{'s parent},\\
+1 & \text{recording agent is a direct child of }a,\\
+2 & \text{recording agent is }a\text{'s sibling},\\
+3 & \text{recording agent is }a,\\
+4 & \text{otherwise}.
+\end{cases}
+\end{equation}
+Records are sorted in ascending order of $\rho(r,a)$, so a lower value indicates higher priority. Ties preserve insertion order $i_r$ within the category. Records with missing agent information are placed after all scored records. Parent agents supply task context, child agents return delegated results, and sibling agents may inspect related components. Delegation-aware ranking supplies task-relevant ordering; chain assembly then applies candidate-specific checks before accepting returned records.
+
+For each category $c$, retrieval returns up to $k$ ranked records, stopping before the next record would exceed context allowance $B_c$. The estimate is the serialized JSON character count divided by four, rounded up per record. Inventory and response metadata are not counted against $B_c$. Responses expose counts, token estimates, ranks, and agent relationships.
+
+\subsection{Chain Assembly}
+
+Any agent can assemble a candidate chain after inspecting local evidence or receiving delegated results. For firmware image $F$, we represent the candidate evidence set and its claim-level relations as
+\begin{equation}
+    C=(R_C,E_C), \qquad R_C \subseteq R(F),
+\end{equation}
+where $R(F)$ is the shared record set and $E_C$ contains links indicating that one claim supports, refutes, or supersedes another. Handoff and route records provide the sources, targets, and intermediate steps that define the attack path. Each step requires evidence from firmware files or tool outputs before the chain can be accepted.
+
+Chain assembly proceeds through three activities. First, the agent identifies applicable checks, records for the same candidate, and transfers that connect observed components. Second, it requests records with file paths or shared identifiers to fill missing checks, transfers, or impact evidence. The requesting agent checks whether returned records supply the missing evidence and whether their path conditions and transfers are compatible. Third, it builds the candidate chain from the selected records. Decision events preserve revisions, and remaining gaps guide further analysis.
+
+\vspace{-0.7em}
+\subsection{Verification}
+
+In the Full configuration, a deterministic runtime selector groups evidence by \texttt{candidate\_id} and merges groups that share a normalized artifact and vulnerability type. It records role coverage and selects groups containing evidence for the required chain steps. Only selected candidates are sent to the verifier, which checks whether the combined observations support one attack path. In the motivating example, the same image must reach the updater and its model value must pass both checks and affect the shell command.
+
+The following templates condense the deployed prompts for the agent roles in Figure~\ref{fig:overview}. Discovery prompts guide file workers to record inputs, checks, transfers, and sensitive operations with locations and shared identifiers. Sharing prompts guide the KB agent to preserve and retrieve evidence. The verification prompt directs the verifier's final decision.
+
+\noindent\textbf{Evidence Discovery.}
+File-level discovery workers record sources, guards, handoffs, routes, sinks, and impacts with locations and identifiers shared across records. In Figure~\ref{fig:motivation}, upload handling and updater command construction contribute separate evidence to the same path. The prompt guides their collection and correlation:
+
+\begin{prompttemplate}
+\textbf{Task:}
+\begin{itemize}[leftmargin=*,topsep=2pt,partopsep=0pt,itemsep=1pt,parsep=0pt]
+    \item Trace attacker-controlled input through the assigned files, identifying applicable checks, transfers, and security-sensitive operations.
+    \item Retrieve related evidence records with concrete identifiers, correlate complementary evidence, and report gaps.
+\end{itemize}
+\textbf{Output Format:} Return evidence records with a description, location, code snippet, shared identifiers, and notes on unresolved evidence.
+\end{prompttemplate}
+
+\noindent\textbf{Evidence Sharing.}
+The KB agent stores observations for reuse and retrieves related records using file paths and shared identifiers. In Figure~\ref{fig:motivation}, \path{/tmp/upgrade.bin} links the handler's write to the updater's read. Querying this path brings their observations into a shared context for chain assembly. The prompt specifies how the KB agent preserves and retrieves this evidence:
+
+\begin{prompttemplate}
+\textbf{Task:}
+\begin{itemize}[leftmargin=*,topsep=2pt,partopsep=0pt,itemsep=1pt,parsep=0pt]
+    \item Store evidence-backed records with explicit roles and the identifiers needed for later correlation.
+    \item Retrieve related records using a supplied file path or shared identifier; preserve evidence gaps when a path is incomplete.
+\end{itemize}
+\textbf{Output Format:} Report the storage outcome or retrieved evidence, including any unresolved gaps.
+\end{prompttemplate}
+
+\noindent\textbf{Candidate Verification.}
+The verifier has read-only \firmkb{} access and returns one of five verdicts. \emph{Confirmed} requires accepted evidence, attacker control, a complete path, and impact. \emph{Probable} has a supported path but incomplete impact evidence; \emph{potential} has an unresolved condition or reachability question; \emph{rejected} is contradicted by evidence; and \emph{deferred} lacks enough evidence for a decision. \emph{triage} is an internal follow-up state, not a sixth verdict. The verification runner retains the checklist, artifacts, and verdict; Section~\ref{sec:evaluation} describes the subsequent manual review.
+
+\begin{prompttemplate}
+\textbf{Task:}
+\begin{itemize}[leftmargin=*,topsep=2pt,partopsep=0pt,itemsep=1pt,parsep=0pt]
+    \item Assess one candidate from the supplied evidence; inspect named files or functions only when needed.
+    \item Check artifact validity, attacker control, applicable checks, path completeness, and impact.
+\end{itemize}
+\textbf{Output Format:} Return a status, checklist answers, reasons, evidence identifiers, and missing evidence.
+\end{prompttemplate}
+%

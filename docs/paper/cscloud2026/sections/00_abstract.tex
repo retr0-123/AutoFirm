@@ -1,0 +1,8 @@
+\begin{abstract}
+Firmware vulnerabilities often span binaries and scripts, so agents must compose attacker-controlled inputs, security checks, transfers, and sensitive operations into one path. Existing multi-agent systems share findings or notes but do not explicitly preserve each observation's evidence role or applicability conditions, leaving later agents to infer whether records belong to the same chain. We present \systemname{}, which stores role-labeled evidence records in \firmkb{}, retrieves records by matching file paths and shared identifiers, uses delegation-aware ranking, and verifies assembled attack paths. On 20 Linux-based firmware images, \systemname{} produces 53 findings, 51 of which are manually confirmed, and reduces API cost by 32.7\% relative to FirmHive; nine of the 51 confirmed findings are deduplicated multi-component full-chain vulnerabilities.
+\end{abstract}
+
+\begin{IEEEkeywords}
+firmware security, static analysis, vulnerability discovery, multi-agent LLMs,  IoT security
+\end{IEEEkeywords}
+%

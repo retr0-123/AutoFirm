@@ -1,0 +1,61 @@
+{
+  "source_batch": "firmware20-autofirm-formal-v3",
+  "metric_definitions": {
+    "findings": "All normalized report rows, including confirmed, potential, and rejected reports",
+    "full_chain_vulnerabilities": "Distinct canonical_vulnerability_id values per run among reports with finding.full_chain=true; automated report labels, not independent artifact-audit decisions",
+    "full_chain_ratio": "Aggregate reported full-chain vulnerabilities divided by aggregate findings; null when there are no findings"
+  },
+  "available_completed_runs": {
+    "full": 20,
+    "layered_kb_only": 16,
+    "pkh_memory": 16
+  },
+  "paired_firmware_count": 12,
+  "paired_trial_count": 12,
+  "run_count": 36,
+  "trials": [
+    1
+  ],
+  "seeds": [
+    42
+  ],
+  "excluded_sets": {
+    "configuration_or_code_state_mismatch": 4,
+    "incomplete_configuration_set": 4
+  },
+  "aggregates": {
+    "pkh_memory": {
+      "runs": 12,
+      "findings": 25,
+      "full_chain_vulnerabilities": 1,
+      "full_chain_ratio": 0.04
+    },
+    "layered_kb_only": {
+      "runs": 12,
+      "findings": 33,
+      "full_chain_vulnerabilities": 2,
+      "full_chain_ratio": 0.06060606060606061
+    },
+    "full": {
+      "runs": 12,
+      "findings": 33,
+      "full_chain_vulnerabilities": 2,
+      "full_chain_ratio": 0.06060606060606061
+    }
+  },
+  "changes_from_pkh": {
+    "layered_kb_only": {
+      "findings": 8,
+      "full_chain_vulnerabilities": 1
+    },
+    "full": {
+      "findings": 8,
+      "full_chain_vulnerabilities": 1
+    }
+  },
+  "full_vs_layered_changes": {
+    "findings": 0,
+    "full_chain_vulnerabilities": 0
+  },
+  "input_digest_sha256": "bc6c57d751364dd54b4c27870bae4f5b7fac4d4dd49a4bdbcb316c77ab64ad67"
+}

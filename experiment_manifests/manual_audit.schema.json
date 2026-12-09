@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "afa.benchmark.manual-audit.v1",
+  "title": "KTA-Firm single-auditor manual artifact audit JSONL row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "auditor_id", "decision", "reason", "checklist", "validated_artifacts"],
+  "oneOf": [
+    {"required": ["candidate_id"], "not": {"required": ["candidate_ids"]}},
+    {"required": ["candidate_ids"], "not": {"required": ["candidate_id"]}}
+  ],
+  "properties": {
+    "schema_version": {"const": "afa.benchmark.v1"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "candidate_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "auditor_id": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["valid", "invalid", "uncertain"]},
+    "reason": {"type": "string", "minLength": 1},
+    "canonical_vulnerability_id": {"type": ["string", "null"]},
+    "validated_artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_exists",
+        "location_matches",
+        "attacker_controlled",
+        "handoff_supported",
+        "guard_accounted_for",
+        "sink_reachable",
+        "effect_supported",
+        "exploitability_supported"
+      ],
+      "properties": {
+        "artifact_exists": {"type": ["boolean", "null"]},
+        "location_matches": {"type": ["boolean", "null"]},
+        "attacker_controlled": {"type": ["boolean", "null"]},
+        "handoff_supported": {"type": ["boolean", "null"]},
+        "guard_accounted_for": {"type": ["boolean", "null"]},
+        "sink_reachable": {"type": ["boolean", "null"]},
+        "effect_supported": {"type": ["boolean", "null"]},
+        "exploitability_supported": {"type": ["boolean", "null"]}
+      }
+    }
+  }
+}

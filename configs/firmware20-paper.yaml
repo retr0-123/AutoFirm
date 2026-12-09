@@ -1,0 +1,66 @@
+llm:
+  base_url: "https://api.deepseek.com/v1"
+  api_key: "${AFA_LLM_API_KEY}"
+  model: "deepseek-v4-flash"
+  temperature: 0
+  seed: 42
+  timeout_seconds: 120
+  request_delay_seconds: 1.0
+  reasoning_enabled: false
+  structured_output_enabled: true
+  request_cache_enabled: true
+  request_cache_dir: "${AFA_REQUEST_CACHE_DIR:-.afa-runs/firmware20-paper-request-cache}"
+  budget_usd: 250.0
+  budget_price_table: "experiment_manifests/model_prices.json"
+  budget_max_output_tokens: 8192
+  budget_reservation_ttl_seconds: 900
+
+ida:
+  enabled: true
+  install_dir: "/opt/ida-pro"
+  timeout_seconds: 600
+
+tools:
+  artifacts:
+    output_dir: ".afa-runs/default/artifacts/tools"
+  elf_strings:
+    enabled: true
+  external_static:
+    enabled: false
+    command: ["python3", "./scripts/external_static_analyzer.py"]
+    capability: "elf_static"
+    timeout_seconds: 300
+  luabyte:
+    enabled: false
+    path: null
+    timeout_seconds: 300
+
+scan:
+  max_file_size_mb: 50
+
+ablation:
+  disable_lua_tools: false
+  disable_ida_tools: false
+  disable_verification: false
+  knowledge_mode: "layered"
+  tree_aware_retrieval: false
+
+firmhive:
+  agent_tree_query: true
+  mode: "all"
+  max_workers: 2
+  max_levels: 4
+  max_iterations: 30
+  subagent_max_iterations: 30
+  verification_max_findings: 0
+  verification_batch_size: 1
+  verification_max_levels: 1
+  verification_max_iterations: 10
+  verification_max_workers: 2
+  hypothesis_verification: true
+  max_parallel_tasks_per_delegation: 4
+  max_shell_output_chars: 3000
+  history_tool_keep_chars: 5000
+  history_keep_last_n: 12
+  kb_query_top_k: 24
+  kb_query_token_budget: 6000

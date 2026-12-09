@@ -1,0 +1,16 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\noindent\textbf{Firmware Vulnerability Discovery.}
+Dynamic firmware analysis relies on emulation~\cite{zaddach2014avatar,chen2016firmadyne,kim2020firmae} and input-driven testing~\cite{zheng2019firmafl,feng2021snipuzz,chen2018iotfuzzer}. Static approaches examine firmware without execution, targeting authentication bypass~\cite{shoshitaishvili2015firmalice} or Bluetooth firmware~\cite{wen2020firmxray}.
+
+Firmware vulnerabilities often span binaries, languages, and communication boundaries. Karonte~\cite{redini2020karonte} models inter-binary interactions, while FirmCross~\cite{liu2026firmcross} tracks cross-language taint propagation. Other methods discover hidden interfaces~\cite{xie2022hideandseek} or recover taint flows through alias analysis~\cite{cheng2022emtaint}. These works motivate preserving local observations with their entry points, path conditions, and cross-component transfers.
+
+\noindent\textbf{Agent-Based Analysis.}
+FirmHive~\cite{zhang2025firmhive} distributes analysis through a runtime-grown Tree-of-Agents and shares findings via a PKH. Its released schema~\cite{firmhive2026implementation} supports paths, identifiers, and notes, but lacks observation-level source, guard, handoff, route, sink, and impact roles. We adopt its schema for ablation and its released implementation for end-to-end comparison.
+
+FirmAgent~\cite{ji2026firmagent} combines fuzzing with agent-based taint analysis and PoC generation, using discovered inputs to guide vulnerability investigation. In contrast, our work coordinates role-specific evidence collected across delegated tasks.
+
+\noindent\textbf{Agent Memory and Retrieval.}
+Existing memory systems extend agent context through dense retrieval~\cite{karpukhin2020dpr}, RAG~\cite{lewis2020rag}, memory paging~\cite{packer2023memgpt}, graph-based retrieval~\cite{edge2024graphrag,jimenez2024hipporag}, linked notes~\cite{xu2025amem}, and hierarchical navigation~\cite{hsu2026horma}. However, firmware vulnerability analysis requires evidence tied to candidate-specific roles and conditions. \systemname{} preserves these relations and prioritizes retrieval using agent delegation relationships, rather than the experience hierarchy of HORMA. Shared file paths and identifiers guide evidence matching, while per-role context budgets bound retrieval.
+%

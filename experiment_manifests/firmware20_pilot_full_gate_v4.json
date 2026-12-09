@@ -1,0 +1,15 @@
+{
+  "schema_version": "afa.benchmark.v1",
+  "experiment_id": "kta-firm-full-gate-v4",
+  "dataset_root_env": "AFA_FIRMWARE_ROOT",
+  "price_table": "model_prices.json",
+  "repetitions": [
+    {"trial": 1, "seed": 42}
+  ],
+  "variants": [
+    {"name": "full", "runner": "auto", "ablation": {"knowledge_mode": "layered", "tree_aware_retrieval": true}}
+  ],
+  "subjects": [
+    {"subject_id": "tenda_en_new-313_300", "firmware_dir": "tenda_en_new/313_300/squashfs-root", "vendor_group": "tenda_en_new", "source_firmware_id": "313_300", "files": 194, "directories": 8, "selection_reason": "small Tenda EN case", "device_model": null, "firmware_version": null, "release_date": null, "sha256": null, "architecture": null, "device_category": "consumer router", "firmware_family": null, "implementation_stack": "linux"}
+  ]
+}

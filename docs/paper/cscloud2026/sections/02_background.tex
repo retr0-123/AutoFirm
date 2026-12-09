@@ -1,0 +1,12 @@
+\section{Background}
+\label{sec:background}
+
+\noindent\textbf{Firmware Vulnerability Discovery.}
+Firmware vulnerability discovery examines programs, scripts, libraries, and configuration files that jointly implement device functionality. An evidence chain records attacker-controlled input, the entry point through which it reaches the target, checks that constrain the path, transfers between components, a sensitive sink, and the resulting impact. We refer to these evidence roles as source, guard, handoff, route, sink, and impact. A component denotes a program or interpreter execution context; calls, files, shared configuration, inter-process communication (IPC), or process launches connect these contexts. A chain is complete only when its evidence shows that every link is reachable and valid under compatible conditions.
+
+\noindent\textbf{Multi-Agent Analysis.}
+An LLM agent selects tools, inspects their outputs, and delegates directory, file, or function analysis, as in FirmHive~\cite{zhang2025firmhive}. Because delegated tasks have separate contexts, evidence produced by one task is unavailable to another unless stored in shared memory. A shared knowledge base retains observations across tasks, and queries select records for later reasoning. File paths and shared identifiers locate related evidence, while evidence roles explain how each record contributes to the current candidate.
+
+\noindent\textbf{Analysis Scope.}
+We analyze extracted firmware files and recorded tool outputs. Our threat model assumes a remote attacker who can reach a network-accessible management interface and initially has no device privileges. A candidate vulnerability must state any required credentials or configuration and account for authentication, authorization, and input validation along the path. When available, execution traces provide additional runtime evidence.
+%

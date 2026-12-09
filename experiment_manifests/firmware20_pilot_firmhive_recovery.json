@@ -1,0 +1,72 @@
+{
+  "schema_version": "afa.benchmark.v1",
+  "experiment_id": "kta-firm-pilot-firmhive-v1",
+  "dataset_root_env": "AFA_FIRMWARE_ROOT",
+  "subjects": [
+    {
+      "subject_id": "tenda_en_new-313_300",
+      "firmware_dir": "tenda_en_new/313_300/squashfs-root",
+      "vendor_group": "tenda_en_new",
+      "source_firmware_id": "313_300",
+      "files": 194,
+      "directories": 8,
+      "selection_reason": "small Tenda EN case",
+      "device_model": null,
+      "firmware_version": null,
+      "release_date": null,
+      "sha256": null,
+      "architecture": null,
+      "device_category": "consumer_router",
+      "firmware_family": null,
+      "implementation_stack": "linux"
+    },
+    {
+      "subject_id": "netgear_new-293_280",
+      "firmware_dir": "netgear_new/293_280/squashfs-root",
+      "vendor_group": "netgear_new",
+      "source_firmware_id": "293_280",
+      "files": 3306,
+      "directories": 242,
+      "selection_reason": "smaller Netgear case",
+      "device_model": null,
+      "firmware_version": null,
+      "release_date": null,
+      "sha256": null,
+      "architecture": null,
+      "device_category": "consumer_router",
+      "firmware_family": null,
+      "implementation_stack": "linux"
+    },
+    {
+      "subject_id": "xiaomi_new-2028_2730",
+      "firmware_dir": "xiaomi_new/2028_2730/squashfs-root",
+      "vendor_group": "xiaomi_new",
+      "source_firmware_id": "2028_2730",
+      "files": 7736,
+      "directories": 477,
+      "selection_reason": "Xiaomi very large case",
+      "device_model": null,
+      "firmware_version": null,
+      "release_date": null,
+      "sha256": null,
+      "architecture": null,
+      "device_category": "consumer_router",
+      "firmware_family": null,
+      "implementation_stack": "linux"
+    }
+  ],
+  "variants": [
+    {
+      "name": "firmhive",
+      "runner": "firmhive",
+      "ablation": {}
+    }
+  ],
+  "repetitions": [
+    {
+      "trial": 1,
+      "seed": 42
+    }
+  ],
+  "price_table": "model_prices.json"
+}

@@ -1,0 +1,86 @@
+% IEEE CSCloud 2026 working manuscript.
+% Based on the official IEEE conference template dated 2024-06-27.
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\usepackage{balance}
+
+\graphicspath{{figures/}}
+
+\newcommand{\systemname}{KTA-Firm}
+\newcommand{\firmkb}{FirmKB}
+\newtcolorbox{prompttemplate}{
+  title={Prompt Template},
+  colback=white,
+  colframe=black!65,
+  colbacktitle=black!75,
+  coltitle=white,
+  fonttitle=\normalsize\bfseries,
+  fontupper=\normalfont\normalsize\raggedright,
+  boxrule=0.5pt,
+  arc=2.5pt,
+  outer arc=2.5pt,
+  boxsep=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  lefttitle=8pt,righttitle=8pt,toptitle=4pt,bottomtitle=4pt,
+  before skip=5pt,after skip=5pt,
+  width=\columnwidth,
+  nofloat
+}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{KTA-Firm: Evidence Coordination for Multi-Agent Firmware Vulnerability Discovery}
+
+% CSCloud uses single-blind review.
+\author{
+\IEEEauthorblockN{Yeqi Mou\IEEEauthorrefmark{1}, Runhao Liu\IEEEauthorrefmark{1}, Bo Yu, Wei Peng, and Baosheng Wang\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{National University of Defense Technology\\
+Changsha, Hunan, China\\
+\{myq\_2000, runhaoliu, yubo0615, wpeng, bswang\}@nudt.edu.cn}
+}
+
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext[1]{\textsuperscript{*}Co-first authors.}
+\footnotetext[2]{\textsuperscript{\textdagger}Corresponding author.}
+\endgroup
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_motivation}
+\input{sections/04_method}
+\input{sections/05_evaluation}
+\input{sections/06_related_work}
+\input{sections/06_conclusion}
+\input{sections/07_acknowledgment}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,240 @@
+{
+  "canvas": {
+    "width": 1400,
+    "height": 380
+  },
+  "grid_size": 2,
+  "margins": {
+    "left": 60,
+    "right": 60,
+    "top": 40,
+    "bottom": 20
+  },
+  "font_sizes": {
+    "title": 16,
+    "node": 15,
+    "small": 12
+  },
+  "groups": [
+    {
+      "id": "group-bypass-path",
+      "bbox": {
+        "x": 70.0,
+        "y": 58.0,
+        "width": 1260.0,
+        "height": 296.0
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "label-intended-path",
+      "bbox": {
+        "x": 98.0,
+        "y": 106.0,
+        "width": 198.0,
+        "height": 26.0
+      }
+    },
+    {
+      "id": "node-index-path",
+      "bbox": {
+        "x": 318.0,
+        "y": 104.0,
+        "width": 134.0,
+        "height": 30.0
+      }
+    },
+    {
+      "id": "node-session-check",
+      "bbox": {
+        "x": 548.0,
+        "y": 104.0,
+        "width": 116.0,
+        "height": 30.0
+      }
+    },
+    {
+      "id": "node-controller-path",
+      "bbox": {
+        "x": 760.0,
+        "y": 104.0,
+        "width": 132.0,
+        "height": 30.0
+      }
+    },
+    {
+      "id": "chip-role-surface",
+      "bbox": {
+        "x": 212,
+        "y": 300,
+        "width": 90,
+        "height": 24
+      }
+    },
+    {
+      "id": "chip-role-dataflow",
+      "bbox": {
+        "x": 578.0,
+        "y": 300.0,
+        "width": 82.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "chip-role-effect",
+      "bbox": {
+        "x": 946.0,
+        "y": 300.0,
+        "width": 62.0,
+        "height": 24.0
+      }
+    },
+    {
+      "id": "node-bypass-entry",
+      "bbox": {
+        "x": 120.0,
+        "y": 160.0,
+        "width": 275.0,
+        "height": 116.0
+      }
+    },
+    {
+      "id": "node-bypass-stage",
+      "bbox": {
+        "x": 480.0,
+        "y": 160.0,
+        "width": 275.0,
+        "height": 116.0
+      }
+    },
+    {
+      "id": "node-bypass-effect",
+      "bbox": {
+        "x": 840.0,
+        "y": 160.0,
+        "width": 275.0,
+        "height": 116.0
+      }
+    },
+    {
+      "id": "node-outcome-root",
+      "bbox": {
+        "x": 1190.0,
+        "y": 174.0,
+        "width": 112.0,
+        "height": 88.0
+      }
+    },
+    {
+      "id": "title-label",
+      "bbox": {
+        "x": 94,
+        "y": 70,
+        "width": 300,
+        "height": 22
+      }
+    },
+    {
+      "id": "edge-bypass-entry-stage-label",
+      "bbox": {
+        "x": 403.5,
+        "y": 189.0,
+        "width": 68,
+        "height": 18
+      }
+    },
+    {
+      "id": "edge-bypass-stage-effect-label",
+      "bbox": {
+        "x": 763.5,
+        "y": 189.0,
+        "width": 68,
+        "height": 18
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-index-session",
+      "source": "node-index-path",
+      "target": "node-session-check",
+      "route": [
+        {
+          "x": 452.0,
+          "y": 119.0
+        },
+        {
+          "x": 548.0,
+          "y": 119.0
+        }
+      ]
+    },
+    {
+      "id": "edge-session-controller",
+      "source": "node-session-check",
+      "target": "node-controller-path",
+      "route": [
+        {
+          "x": 664.0,
+          "y": 119.0
+        },
+        {
+          "x": 760.0,
+          "y": 119.0
+        }
+      ]
+    },
+    {
+      "id": "edge-bypass-entry-stage",
+      "source": "node-bypass-entry",
+      "target": "node-bypass-stage",
+      "route": [
+        {
+          "x": 395.0,
+          "y": 218.0
+        },
+        {
+          "x": 480.0,
+          "y": 218.0
+        }
+      ]
+    },
+    {
+      "id": "edge-bypass-stage-effect",
+      "source": "node-bypass-stage",
+      "target": "node-bypass-effect",
+      "route": [
+        {
+          "x": 755.0,
+          "y": 218.0
+        },
+        {
+          "x": 840.0,
+          "y": 218.0
+        }
+      ]
+    },
+    {
+      "id": "edge-bypass-effect-outcome",
+      "source": "node-bypass-effect",
+      "target": "node-outcome-root",
+      "route": [
+        {
+          "x": 1115.0,
+          "y": 218.0
+        },
+        {
+          "x": 1190.0,
+          "y": 218.0
+        }
+      ]
+    }
+  ],
+  "layer_order": [
+    "groups",
+    "edges",
+    "nodes",
+    "labels"
+  ]
+}

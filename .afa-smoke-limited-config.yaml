@@ -1,0 +1,16 @@
+llm:
+  base_url: "https://api.deepseek.com"
+  api_key: "${AFA_LLM_API_KEY}"
+  model: "deepseek-chat"
+  timeout_seconds: 120
+  reasoning_enabled: false
+  structured_output_enabled: true
+  max_path_analyses: 5
+  review_batch_size: 3
+  max_review_findings: 15
+  request_delay_seconds: 2.0
+ida:
+  enabled: false
+tools: {}
+scan:
+  max_file_size_mb: 20

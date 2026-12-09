@@ -1,0 +1,88 @@
+llm:
+  base_url: "https://api.example.com/v1"
+  api_key: "${AFA_LLM_API_KEY}"
+  model: "your-model"
+  temperature: 0.1
+  seed: 42
+  timeout_seconds: 120
+  reasoning_enabled: false
+  structured_output_enabled: true
+  request_cache_enabled: true
+  request_cache_dir: null
+  circuit_breaker_cooldown_seconds: 900
+  budget_usd: null
+  budget_price_table: null
+  budget_max_output_tokens: 8192
+  budget_reservation_ttl_seconds: 900
+
+ida:
+  enabled: true
+  install_dir: "/opt/ida-pro"
+  timeout_seconds: 600
+
+tools:
+  artifacts:
+    output_dir: ".afa-runs/default/artifacts/tools"
+  unpack:
+    enabled: true
+    command: ["unblob"]
+    timeout_seconds: 900
+    max_depth: 10
+    process_num: 2
+  elf_strings:
+    enabled: true
+  external_static:
+    enabled: false
+    command: ["python3", "./scripts/external_static_analyzer.py"]
+    capability: "elf_static"
+    timeout_seconds: 300
+  luabyte:
+    enabled: false
+    path: null
+    timeout_seconds: 300
+scan:
+  max_file_size_mb: 50
+
+emulation:
+  backend: qemu-user
+  user_input: "Inspect high-value service targets and collect bounded runtime evidence."
+  max_targets: 5
+  max_iterations_per_agent: 8
+  timeout_seconds: 15
+  sandbox_command: ["bwrap"]
+  qemu_commands:
+    arm: ["qemu-arm-static"]
+    aarch64: ["qemu-aarch64-static"]
+    mips: ["qemu-mips-static"]
+    mipsel: ["qemu-mipsel-static"]
+    i386: ["qemu-i386-static"]
+    x86_64: ["qemu-x86_64-static"]
+
+firmhive:
+  mode: "all"
+  max_workers: 5
+  max_levels: 4
+  max_iterations: 50
+  subagent_max_iterations: 8
+  verification_max_findings: 0
+  verification_batch_size: 1
+  verification_max_levels: 1
+  verification_max_iterations: 10
+  verification_max_workers: 2
+  hypothesis_verification: true
+  max_parallel_tasks_per_delegation: 3
+  max_shell_output_chars: 12000
+  history_tool_keep_chars: 3000
+  history_keep_last_n: 24
+  max_format_errors: 5
+  max_tool_usage_errors: 5
+  tool_cache_enabled: true
+  kb_query_top_k: 24
+  kb_query_token_budget: 6000
+
+ablation:
+  disable_lua_tools: false
+  disable_ida_tools: false
+  disable_verification: false
+  knowledge_mode: "layered"
+  tree_aware_retrieval: false

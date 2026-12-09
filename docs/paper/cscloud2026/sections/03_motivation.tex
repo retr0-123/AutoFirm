@@ -1,0 +1,56 @@
+\section{Motivation and Challenges}
+\label{sec:motivation}
+
+\subsection{Motivating Example}
+\label{sec:motivating-example}
+
+Figure~\ref{fig:motivation} presents a simplified HNAP (Home Network Administration Protocol) upload path adapted from our firmware analysis. It illustrates a candidate command-injection vulnerability spanning an upload handler and a separate updater. An HTTP request supplies a firmware image whose header contains a \texttt{model} field. The handler calls \texttt{upload\_checks()} and saves the image to \path{/tmp/upgrade.bin}. The updater calls \texttt{upgrade\_ready()}, reads the saved image, extracts \texttt{model}, and inserts it into a shell command. The security question is whether an attacker-controlled model value can reach \texttt{system()} with shell metacharacters intact. Orange marks the checks, purple marks the file transfer, and red marks the input and command sink.
+
+The file transfer connects the request input to the updater's command construction. The handler writes the uploaded bytes to a path that the updater later reads; extracting the header then carries the model value into the command. Analysis must also determine what the upload check and the upgrade check enforce. An image can pass both checks while still containing a model value that changes the meaning of the shell command. Following these dependencies gives each local observation a role in the candidate attack path.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{hnap_cross_file_evidence.drawio.pdf}
+\caption{An illustrative HNAP upload path.}
+\label{fig:motivation}
+\end{figure}
+
+Table~\ref{tab:hnap-records} organizes the evidence for candidate $c_1$: attacker-controlled model metadata can alter the updater's shell command. Each row groups evidence for one role. For example, $r_2$ groups two checks while preserving separate provenance for the underlying observations. Evaluating $c_1$ requires relating the source, guards, handoff, route, sink, and impact along one data path.
+
+\begin{table}[b]
+\centering
+\begin{threeparttable}
+\caption{Evidence roles.}
+\label{tab:hnap-records}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\columnwidth}{@{}llL@{}}
+\toprule
+Grp. & Role & Obs. \\
+\midrule
+$r_1$ & Source & Attacker-controlled model field in the uploaded image \\
+$r_2$ & Guard & Conditions enforced before saving and reading the image \\
+$r_3$ & Handoff & Handler and updater write and read the same image path \\
+$r_4$ & Route & Model value extracted from the image and inserted into a command \\
+$r_5$ & Sink/impact & Model value reaches \texttt{system()} as a command argument \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] \textit{Note.} Grp.: evidence group; Role: evidence role; Obs.: observations.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Challenges}
+\label{sec:challenges}
+
+\noindent\textbf{C1: How to preserve evidence roles and applicability conditions?}
+The upload handler supplies source and guard evidence, while the updater supplies guard, route, sink, and impact evidence. A check that validates only the image format does not make the \texttt{model} field safe for use in a shell command; the corresponding evidence must identify the checked field and the condition it enforces. The FirmHive finding schema~\cite{zhang2025firmhive} and the memory designs of A-MEM~\cite{xu2025amem} and HORMA~\cite{hsu2026horma} do not expose these evidence roles as separate schema-level fields. Shared records must preserve each observation's role, source location, and applicability conditions.
+
+\noindent\textbf{Insight.} Shared evidence should state what an observation establishes for a particular candidate. In the example, accepting an image format and allowing its model field to reach a shell are different security conditions, even though both concern the same file. We therefore organize observations by their chain roles in \firmkb{}, retain cited locations and conditions, and attach candidate identifiers and evidence relations. Prompts guide agents to record applicable checks alongside supporting code. A later agent can then inspect each observation's role and scope, relate it to the candidate chain, and identify conditions that still require analysis.
+
+\noindent\textbf{C2: How to compose cross-agent evidence under a context allowance?}
+An agent can inspect only a limited subset of the shared records. Repeated upload observations can occupy that context while the updater's behavior or a relevant check remains in another task. FirmHive's query tool exposes file-path, linking-identifier, and note fields~\cite{firmhive2026implementation}; A-MEM retrieves similar notes~\cite{xu2025amem}, and HORMA navigates a memory hierarchy~\cite{hsu2026horma}. These mechanisms locate related records, but do not model security-role-specific chain gaps or delegation-order priorities in firmware candidates. In the example, the selected observations must establish that the handler and updater operate on the same image and that its metadata reaches the sink under compatible conditions.
+
+\noindent\textbf{Insight.} Chain assembly depends on missing steps; similarity alone is insufficient. In the example, the exact \path{/tmp/upgrade.bin} identifier connects the handler's write to the updater's read. \firmkb{} matches concrete paths and identifiers shared across records, ranks matching records using parent, child, and sibling delegation relationships, and gives each evidence role a separate context allowance. The assembling agent then checks the common artifact, value propagation, and applicable conditions before accepting the records as one candidate chain.

@@ -1,0 +1,62 @@
+{
+  "deferred_candidates": 93,
+  "experiment_root": ".afa-runs/firmware20-autofirm-formal-v3",
+  "full_chain_findings": 2,
+  "generated_at": "2026-09-07T12:10:27.801831+00:00",
+  "overall": {
+    "actual_cost_usd": 13.382009367999997,
+    "confirmed": 2,
+    "elapsed_seconds_sum": 19953.821426248178,
+    "failed": 0,
+    "findings": 53,
+    "llm_cache_hits": 6314,
+    "llm_calls": 8798,
+    "mean_cost_usd": 0.3345502341999999,
+    "potential": 43,
+    "probable": 0,
+    "runs": 40,
+    "successful": 40,
+    "transport_errors": 0,
+    "triage": 0,
+    "variant": "all"
+  },
+  "planned_runs": 40,
+  "schema_version": "afa.detailed-results.v1",
+  "technical_errors": 0,
+  "variants": [
+    {
+      "actual_cost_usd": 5.383878567999999,
+      "confirmed": 2,
+      "elapsed_seconds_sum": 7361.566406707279,
+      "failed": 0,
+      "findings": 53,
+      "llm_cache_hits": 6314,
+      "llm_calls": 3278,
+      "mean_cost_usd": 0.26919392839999995,
+      "potential": 43,
+      "probable": 0,
+      "runs": 20,
+      "successful": 20,
+      "transport_errors": 0,
+      "triage": 0,
+      "variant": "full"
+    },
+    {
+      "actual_cost_usd": 7.9981308,
+      "confirmed": 0,
+      "elapsed_seconds_sum": 12592.255019540899,
+      "failed": 0,
+      "findings": 0,
+      "llm_cache_hits": 0,
+      "llm_calls": 5520,
+      "mean_cost_usd": 0.39990654000000003,
+      "potential": 0,
+      "probable": 0,
+      "runs": 20,
+      "successful": 20,
+      "transport_errors": 0,
+      "triage": 0,
+      "variant": "firmhive"
+    }
+  ]
+}
